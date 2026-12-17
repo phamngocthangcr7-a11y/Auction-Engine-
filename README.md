@@ -1,10 +1,35 @@
+<div align="center">
+
 # AuctionEngine
 
-**Sàn đấu giá trực tuyến** cho phép người bán mở phòng, người mua cạnh tranh theo bước giá và quản trị viên kiểm duyệt phiên. Sau khi chốt, hai bên có thể đối chiếu cùng một mã PIN trong kết quả đấu giá, lịch sử ví và kho vật phẩm.
+**Sàn đấu giá trực tuyến dành cho người yêu thích đồ sưu tầm**
 
-[Trải nghiệm trên Railway](https://auctionenginewebsite.up.railway.app/) · [Quy trình đấu giá](#quy-trình-đấu-giá) · [Chạy trên máy](#chạy-trên-máy) · [Đóng góp](#đóng-góp)
+[Trải nghiệm website](https://auctionenginewebsite.up.railway.app/) · [Khám phá vật phẩm](https://auctionenginewebsite.up.railway.app/auctions.html) · [Hướng dẫn tham gia](https://auctionenginewebsite.up.railway.app/guide-about.html)
 
-> Đồ án môn Lập trình và thiết kế web. Ví, ký quỹ, tất toán và chứng thư sở hữu được mô phỏng trong ứng dụng. Các hướng dẫn chạy dưới đây áp dụng khi nhánh đã có đủ mã nguồn của bốn phần.
+</div>
+
+## Giới thiệu
+
+Một chiếc đồng hồ sưu tầm có thể đáng giá bao nhiêu? Với AuctionEngine, người bán đưa ra mức giá khởi điểm. Những người cùng quan tâm đến chiếc đồng hồ sẽ quyết định giá bán cuối cùng qua từng lượt trả giá trong một khoảng thời gian xác định.
+
+AuctionEngine mô phỏng một sàn đấu giá, từ lúc vật phẩm xuất hiện trên trang khám phá đến khi được ghi vào bộ sưu tập của người thắng. Người tham gia có thể xem ảnh và thông số của đồng hồ, xe, thiết bị công nghệ hay tác phẩm nghệ thuật trước khi quyết định tham gia. Mỗi vật phẩm có một phòng riêng để mọi người cùng theo dõi giá, thời gian còn lại và diễn biến của phiên.
+
+### Vì sao nhóm xây dựng AuctionEngine?
+
+Khi nhiều người cùng trả giá, một lượt đặt sát giờ có thể thay đổi cả kết quả lẫn số tiền mỗi bên nhận được. Người mua cần biết mức giá của mình đã được chấp nhận chưa và khi nào tiền cọc được hoàn lại. Người bán cần biết ai thắng và khoản thanh toán đã được ghi nhận hay chưa.
+
+Nhóm xây dựng AuctionEngine trong môn **Lập trình và thiết kế web** để giải quyết những tình huống đó. Máy chủ kiểm tra từng lượt giá, ghi lại kết quả và cập nhật ví của các bên. Sau phiên, người tham gia có thể dùng cùng một mã PIN để đối chiếu lịch sử trả giá với giao dịch trong ví. Tiền trong ví và chứng thư sở hữu đều phục vụ mục đích mô phỏng của đồ án.
+
+### Một phiên đấu giá diễn ra thế nào?
+
+1. **Đưa vật phẩm lên sàn.** Người bán đăng ảnh chiếc đồng hồ, mô tả tình trạng, chọn giá khởi điểm và thời lượng. Sau khi quản trị viên duyệt, người bán có thể chia sẻ mã PIN của phòng.
+2. **Tham gia phòng.** Người mua xem thông tin và ký quỹ. Khi chủ phòng bắt đầu, mỗi lượt giá hợp lệ sẽ cập nhật mức giá hiện tại và người dẫn đầu.
+3. **Theo dõi những giây cuối.** Nếu một người trả giá hợp lệ khi còn 10 giây, thời gian còn lại tăng lên khoảng 40 giây. Những người khác có thêm cơ hội phản hồi.
+4. **Nhận kết quả.** Khi giao dịch thành công, người thắng thấy chiếc đồng hồ trong kho đồ, người bán nhận tiền vào ví và những người còn lại được hoàn cọc.
+
+## Nội dung
+
+[Chức năng](#chức-năng-theo-vai-trò) · [Quy tắc đấu giá](#quy-trình-đấu-giá) · [Phiên mẫu](#kịch-bản-demo) · [Kiến trúc](#kiến-trúc-hệ-thống) · [SQLite](#mô-hình-dữ-liệu-sqlite) · [Cài đặt](#chạy-trên-máy) · [Đóng góp](#đóng-góp)
 
 ## Chức năng theo vai trò
 
@@ -24,14 +49,14 @@ Một thành viên có thể là người bán ở phiên này và người mua 
 ## Quy trình đấu giá
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[Người bán tạo phiên] --> B[Chờ duyệt]
     B -->|Duyệt| C[Phòng chờ]
     B -->|Từ chối| D[Thông báo lý do]
     C -->|Chủ phòng bắt đầu| E[Đang đấu giá]
     E -->|Chốt hoặc hết giờ| F[Quyết toán]
     F --> G[Đã bán]
-    F --> H[Không có lượt giá]
+    F --> H[Không có lượt trả giá]
     F --> I[Thiếu tiền tất toán]
     C -->|Hủy| J[Hoàn cọc]
     E -->|Hủy| J
@@ -50,7 +75,7 @@ Phiên do quản trị viên tạo đi thẳng vào phòng chờ. Mỗi phòng c
 
 | Kết quả | Xử lý |
 | --- | --- |
-| Đã bán | Cấn trừ cọc của người thắng, thu phần còn thiếu, ghi có cho người bán theo giá chốt, hoàn cọc cho những người còn lại và cập nhật kho đồ. |
+| Đã bán | Khấu trừ tiền cọc của người thắng, thu phần còn thiếu, ghi có cho người bán theo giá chốt, hoàn cọc cho những người còn lại và cập nhật kho đồ. |
 | Không có lượt trả giá | Hoàn cọc đang giữ. Người bán có thể đăng lại vật phẩm. |
 | Phiên bị hủy | Ghi nhận lý do và hoàn các khoản cọc đang giữ. |
 | Người dẫn đầu thiếu tiền khi chốt | Ghi nhận tất toán thất bại, giữ lại cọc của người vi phạm, hoàn cọc cho người khác và giữ quyền sở hữu ở người bán. |
@@ -59,15 +84,28 @@ Máy chủ kiểm tra kết quả đã lưu trước khi quyết toán để tr�
 
 ## Kịch bản demo
 
-Dùng các hồ sơ trình duyệt riêng cho người bán, quản trị viên và hai người mua. Chuẩn bị số dư mô phỏng ít nhất 2.000.000 ₫ cho mỗi người mua.
+Để thử phiên bán đồng hồ ở trên, mở bốn hồ sơ trình duyệt riêng cho người bán, quản trị viên và hai người mua. Mỗi người mua bắt đầu với **2.000.000 ₫** trong ví.
 
-1. Người bán tạo một phiên có giá khởi điểm **1.000.000 ₫** và bước giá **100.000 ₫**. Quản trị viên duyệt phiên.
-2. Hai người mua vào bằng cùng mã PIN. Mỗi người ký quỹ **150.000 ₫**. Chủ phòng bấm **Bắt đầu phiên đấu giá**.
-3. A trả **1.100.000 ₫**. B trả **1.200.000 ₫** khi còn dưới 30 giây. Quan sát đồng hồ gia hạn và người dẫn đầu đổi sang B.
-4. Chốt phiên ở **1.200.000 ₫**. B đã cọc 150.000 ₫ nên ví khả dụng bị trừ thêm **1.050.000 ₫**. A được hoàn **150.000 ₫**. Người bán nhận **1.200.000 ₫**.
-5. Tra mã PIN trong sổ cái, kiểm tra kho đồ của B và tải lại trang để đối chiếu kết quả đã lưu.
+Người bán đặt giá khởi điểm **1.000.000 ₫** và bước giá **100.000 ₫**. Sau khi quản trị viên duyệt, A và B vào cùng phòng, mỗi người ký quỹ **150.000 ₫**. Chủ phòng bắt đầu phiên. A trả **1.100.000 ₫**, rồi B trả **1.200.000 ₫** trong 30 giây cuối. Theo dõi đồng hồ gia hạn và chờ phiên kết thúc ở mức giá của B.
 
-## Kiến trúc và dữ liệu
+| Người tham gia | Khi chốt phiên | Kết quả cần đối chiếu |
+| --- | --- | --- |
+| A | Nhận lại 150.000 ₫ tiền cọc | Ví khả dụng trở về **2.000.000 ₫** |
+| B | Dùng 150.000 ₫ đã cọc và trả thêm 1.050.000 ₫ | Ví còn **800.000 ₫** và kho đồ có chiếc đồng hồ |
+| Người bán | Nhận toàn bộ giá chốt | Số dư tăng **1.200.000 ₫** |
+
+Tiền cọc tính theo **giá khởi điểm**. Vì vậy, phần B trả thêm bằng giá chốt trừ số tiền đã cọc. Để kiểm tra, mở sổ cái quản trị, tìm mã PIN của phiên và đối chiếu với lịch sử ví của từng tài khoản.
+
+## Kiến trúc hệ thống
+
+Khi người mua bấm **Xác nhận đặt giá**, trình duyệt gửi yêu cầu tới máy chủ. Máy chủ kiểm tra trạng thái phòng, khoản ký quỹ, mức giá và số dư trước khi lưu lượt giá. Các trình duyệt khác nhận kết quả ở lần đồng bộ tiếp theo.
+
+```mermaid
+flowchart LR
+    A["Trình duyệt"] <-->|"HTTP /api/auction"| B["API Node.js"]
+    B <-->|"Kiểm tra và xử lý"| C["Quy tắc đấu giá"]
+    B <-->|"Đọc và ghi"| D[("SQLite")]
+```
 
 | Thành phần | Công nghệ và trách nhiệm |
 | --- | --- |
@@ -77,7 +115,9 @@ Dùng các hồ sơ trình duyệt riêng cho người bán, quản trị viên 
 | Nghiệp vụ | `src/js/core/store.js` xử lý phòng, lượt giá, tiền cọc, tất toán và quyền sở hữu. `adminAnalytics.js` tổng hợp dữ liệu quản trị. |
 | Lưu trữ | Node.js dùng `node:sqlite`. File mặc định là `.auction-data/auction.sqlite`. Máy chủ có thể tạo bản sao theo ngày khi khởi động với dữ liệu có sẵn. |
 
-### Ba bảng SQLite
+## Mô hình dữ liệu SQLite
+
+Ba bảng vật lý dưới đây lưu trạng thái sàn, phiên đăng nhập và ảnh. Khi mở **Browse Data** trong DB Browser for SQLite, chọn `auction_state` để xem dữ liệu nghiệp vụ.
 
 | Bảng | Nội dung |
 | --- | --- |
@@ -85,7 +125,25 @@ Dùng các hồ sơ trình duyệt riêng cho người bán, quản trị viên 
 | `sessions` | Liên kết mã phiên đăng nhập với mã người dùng. Trình duyệt giữ cookie `auction_session` có thuộc tính HttpOnly. |
 | `media` | Lưu ảnh tải lên dạng BLOB, loại MIME và thời điểm tạo. Vật phẩm tham chiếu tới ảnh qua mã định danh. |
 
-Mật khẩu được băm bằng scrypt với salt riêng. Để xem các phiên trong DB Browser for SQLite, mở file của môi trường cần kiểm tra, chọn **Execute SQL** và chạy truy vấn sau.
+### Từ tài khoản đến vật phẩm đã bán
+
+Bên trong `auction_state.data`, mỗi nhóm dữ liệu có một khóa JSON. Trường `uid` xác định thành viên, `roomId` liên kết các bản ghi của cùng một phiên, còn `roomPin` là mã người dùng nhìn thấy trên giao diện.
+
+| Nhóm dữ liệu | Khóa JSON | Thông tin có thể đối chiếu |
+| --- | --- | --- |
+| Tài khoản | `AE_USERS_V10_FINAL` | Vai trò, ví khả dụng và tiền đang ký quỹ |
+| Phòng và vật phẩm | `AE_ROOMS_V10_FINAL` | Chủ phòng, mã PIN, giá hiện tại, người thắng và kết quả |
+| Lượt trả giá | `AE_BIDS_V10_FINAL` | Mã phòng, người đặt, số tiền và thời điểm |
+| Ký quỹ | `AE_DEPOSITS_V10_FINAL` | Tiền cọc và trạng thái xử lý của từng người |
+| Giao dịch ví | `AE_TRANSACTIONS_V10_FINAL_<uid>` | Biến động số dư của một tài khoản |
+| Kho đồ | `AE_VAULT_V10_FINAL_<uid>` | Vật phẩm, phiên gốc và thời điểm thắng |
+
+Mật khẩu được băm bằng scrypt với salt riêng. Bảng `sessions` dùng để xác định tài khoản đang đăng nhập.
+
+<details>
+<summary><strong>Xem danh sách phiên bằng SQL trong DB Browser</strong></summary>
+
+Mở file SQLite của môi trường cần kiểm tra, chọn **Execute SQL** và chạy truy vấn dưới đây. Kết quả hiển thị mỗi phiên trên một dòng.
 
 ```sql
 SELECT
@@ -97,9 +155,15 @@ FROM auction_state AS s, json_each(s.data, '$.AE_ROOMS_V10_FINAL') AS r
 WHERE s.id = 1;
 ```
 
+</details>
+
 ## Chạy trên máy
 
-Cài Git và **Node.js 24 trở lên**. Sau khi nhóm ghép đủ mã nguồn, mở Git Bash và chạy các lệnh sau.
+Cần Git và **Node.js 24 trở lên**. Các bước dưới đây áp dụng khi nhánh đã có đủ bốn phần mã nguồn, với `package.json`, `src/`, `public/` và `server/` ở thư mục gốc.
+
+### Cài đặt và khởi động
+
+Nếu dùng chung máy chủ, đặt biến môi trường `AUCTION_ADMIN_PASSWORD` cho tài khoản `admin` trước lần đầu chạy `npm run dev`.
 
 ```bash
 git clone https://github.com/phamngocthangcr7-a11y/Auction-Engine-.git
@@ -108,7 +172,7 @@ npm ci
 npm run dev
 ```
 
-Mở [localhost trên cổng 3000](http://localhost:3000). Đăng ký tài khoản thành viên trên giao diện. Khi dùng chung máy chủ, đặt biến môi trường `AUCTION_ADMIN_PASSWORD` trước lần khởi tạo cơ sở dữ liệu đầu tiên cho tài khoản `admin`.
+Mở [localhost trên cổng 3000](http://localhost:3000) và đăng ký tài khoản thành viên.
 
 ### Kiểm thử và chạy bản build
 
