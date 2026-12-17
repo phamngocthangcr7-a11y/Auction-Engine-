@@ -203,8 +203,9 @@ Kiểm tra `git status --short` trước khi commit. Giữ dữ liệu SQLite, b
 
 ## Nhóm thực hiện
 
-Phạm Ngọc Thắng, Phan Minh Tân, Nguyễn Minh Khôi và Trần Hoàng Bảo.
-
-## Dự án khác của chủ tài khoản
-
-[APP-TuVung](https://github.com/phamngocthangcr7-a11y/APP-TuVung) là ứng dụng học từ vựng với bộ thẻ, bài luyện nghe chép chính tả, câu hỏi trắc nghiệm và trò chơi ghép cặp.
+| STT | Họ và tên | MSSV |
+| :-: | :--- | :---: |
+| 1 | Phạm Ngọc Thắng | 6651071071 |
+| 2 | Phạm Đan Trường | 6651071086 |
+| 3 | Phan Minh Tân | 6651071067 |
+| 4 | Trần Minh Khôi | 6651071034 |
