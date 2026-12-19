@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <script src="/theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="AUCTIONENGINE - Sàn đấu giá trực tuyến quốc tế hàng đầu dành cho Đồng hồ cao cấp, Siêu xe, Thiết bị công nghệ nguyên mẫu và Kiệt tác nghệ thuật. Cơ chế Anti-Sniping và Bảo chứng Ký quỹ Escrow.">
+  <title>AUCTIONENGINE • Sàn Đấu Giá Trực Tuyến Cao Cấp</title>
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/components/index.css">
+  <link rel="stylesheet" href="/src/styles/pages/index.css">
+  <link rel="stylesheet" href="/src/styles/components/collection-cover.css">
+  <script type="module" src="/src/js/components/collection-cover.js"></script>
+</head>
+<body>
+
+  <!-- Site Header Root -->
+  <div id="site-header-root"></div>
+
+  <!-- MAIN EDITORIAL CONTENT -->
+  <main id="main-content">
+
+    <!-- 1. HERO COVER (Full-Bleed Photography + Ambient Blur-Fill) -->
+    <section class="collection-cover" data-gallery-start="1" aria-label="Bộ sưu tập đấu giá">
+      <div class="collection-ambient" aria-hidden="true" style="--scene-image: url('/assets/images/french_oil_painting-small.webp');"></div>
+      <div class="collection-images" aria-hidden="true"><picture><source media="(max-width: 760px)" srcset="/assets/images/french_oil_painting-small.webp"><img class="current" style="--focal: 50% 48%; --base-scale: 1.15;" src="/assets/images/french_oil_painting.webp" srcset="/assets/images/french_oil_painting-small.webp 520w, /assets/images/french_oil_painting.webp 1200w" sizes="(max-width: 760px) 100vw, 76vw" alt="" fetchpriority="high"></picture></div>
+      <div class="collection-copy">
+        <h1>Bộ sưu tập <em>đấu giá</em></h1>
+        <p>Khám phá hiện vật đã thẩm định theo từng bộ sưu tập, theo dõi trực tiếp và tham gia trả giá minh bạch.</p>
+        <div class="collection-actions">
+          <a class="collection-primary" href="#bo-suu-tap">Khám phá danh mục <span class="collection-arrow collection-arrow--down" aria-hidden="true">↓</span></a>
+          <a class="collection-secondary" href="#phien-tieu-bieu">Xem phiên tiêu biểu <span class="collection-arrow collection-arrow--right" aria-hidden="true">→</span></a>
+        </div>
+        <button class="collection-mobile-pin" type="button" onclick="window.openEnterPinModal()">Có mã mời? <strong>Nhập mã PIN &rarr;</strong></button>
+      </div>
+      <div class="collection-controls" aria-label="Điều khiển ảnh bìa"></div>
+    </section>
+
+    <!-- 2. KHÁM PHÁ THEO 5 DANH MỤC -->
+    <section class="section" id="bo-suu-tap" tabindex="-1" aria-label="Danh mục vật phẩm">
+      <div class="container container--wide">
+        <div class="section__header">
+          <div class="section__title-wrap">
+            <h2 class="section__title">Khám phá theo danh mục</h2>
+            <p class="section__subtitle">Chọn lĩnh vực bạn quan tâm để xem các phiên đấu giá.</p>
+          </div>
+          <a href="auctions.html" class="btn btn-outline">
+            <span>Xem Tất Cả Các Phiên</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+        <div class="catalog-shelves">
+          <a class="catalog-shelf" href="auctions.html?category=watches">
+            <div class="catalog-shelf__photo"><img loading="lazy" decoding="async" src="/assets/images/nautilus-5711r.webp" alt=""></div>
+            <div><h3>Đồng hồ</h3><span data-cat-count="watches">0 phiên</span></div>
+          </a>
+          <a class="catalog-shelf" href="auctions.html?category=hypercars">
+            <div class="catalog-shelf__photo"><img loading="lazy" decoding="async" src="/assets/images/gt3rs-weissach.webp" alt=""></div>
+            <div><h3>Xe sưu tầm</h3><span data-cat-count="hypercars">0 phiên</span></div>
+          </a>
+          <a class="catalog-shelf" href="auctions.html?category=tech">
+            <div class="catalog-shelf__photo"><img loading="lazy" decoding="async" src="/assets/images/leica-m6-titanium.webp" alt=""></div>
+            <div><h3>Công nghệ</h3><span data-cat-count="tech">0 phiên</span></div>
+          </a>
+          <a class="catalog-shelf" href="auctions.html?category=art">
+            <div class="catalog-shelf__photo"><img loading="lazy" decoding="async" src="/assets/images/french_oil_painting.webp" alt=""></div>
+            <div><h3>Hội họa</h3><span data-cat-count="art">0 phiên</span></div>
+          </a>
+          <a class="catalog-shelf" href="auctions.html?category=antiques">
+            <!-- The Met, 2015.500.1.29. https://commons.wikimedia.org/wiki/File:MET_DP704217.jpg -->
+            <div class="catalog-shelf__photo"><img loading="lazy" decoding="async" src="/assets/images/met-lacquer-dish.webp" alt="Đĩa sơn khắc hình chim công và hoa mẫu đơn"></div>
+            <div><h3>Đồ cổ</h3><span data-cat-count="antiques">0 phiên</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PHIÊN TIÊU BIỂU TRÊN SÀN (CURATED SHOWCASE — 3 TABS, MAX 6 LOTS) -->
+    <section class="section home-showcase-section" id="phien-tieu-bieu" aria-label="Phiên tiêu biểu trên sàn">
+      <div class="container container--wide">
+        <div class="home-showcase__header">
+          <div class="section__title-wrap">
+            <span class="section__eyebrow home-eyebrow">SÀN ĐẤU GIÁ CHỌN LỌC</span>
+            <h2 class="section__title">Phiên tiêu biểu trên sàn</h2>
+            <p class="section__subtitle">Những lô hàng nổi bật đang mở sàn, sắp khai mạc và được nhà sưu tầm quan tâm nhất.</p>
+          </div>
+          <a href="auctions.html" class="home-showcase__all-link">
+            <span>Xem toàn bộ <strong id="home-total-rooms-count">0</strong> phiên</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+        <div class="home-showcase__tabs" id="home-showcase-tabs" role="tablist" aria-label="Lọc nhanh phiên tiêu biểu">
+          <button type="button" class="home-showcase__tab" data-showcase-tab="LIVE" role="tab" aria-selected="false">
+            Đang đấu giá
+          </button>
+          <button type="button" class="home-showcase__tab active" data-showcase-tab="WAITING" role="tab" aria-selected="true">
+            Sắp mở sàn
+          </button>
+          <button type="button" class="home-showcase__tab" data-showcase-tab="POPULAR" role="tab" aria-selected="false">
+            Quan tâm nhiều
+          </button>
+        </div>
+
+        <div id="home-showcase-grid" class="home-card-grid">
+          <!-- Populated dynamically (max 6 curated lots) -->
+        </div>
+
+        <div id="home-showcase-empty" class="home-showcase__empty" hidden>
+          <p class="home-showcase__empty-title" id="home-showcase-empty-title">Hiện chưa có phiên nào đang mở trực tiếp</p>
+          <p class="home-showcase__empty-desc" id="home-showcase-empty-desc">Bạn có thể xem trước các lô hàng sắp mở sàn để nộp ký quỹ Escrow 15% sớm.</p>
+          <button type="button" class="btn btn-outline btn--sm" id="btn-showcase-switch-waiting">Xem các phiên sắp mở sàn</button>
+        </div>
+
+        <div id="home-showcase-footer" class="home-showcase__footer">
+          <a href="auctions.html" class="btn btn-outline home-showcase__more-btn">
+            <span>Khám phá toàn bộ kho phiên &amp; Bộ lọc</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. QUY CHUẨN PHẲNG 4 MỐC + MỜI KÝ GỬI TÀI SẢN -->
+    <section class="section home-protocol-section" aria-label="Quy chuẩn tham gia và ký gửi">
+      <div class="container container--wide">
+        <div class="home-protocol__header">
+          <div class="section__title-wrap">
+            <span class="section__eyebrow home-eyebrow">QUY CHUẨN SÀN ĐẤU GIÁ</span>
+            <h2 class="section__title">Quy trình tham gia minh bạch</h2>
+          </div>
+          <a href="guide-about.html" class="home-protocol__guide-link">
+            <span>Xem hướng dẫn chi tiết</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+
+        <ol class="home-protocol-grid">
+          <li class="home-protocol-step">
+            <span class="home-protocol-step__num font-mono">01</span>
+            <h3 class="home-protocol-step__title">Xem &amp; thẩm định</h3>
+            <p class="home-protocol-step__text">Kiểm tra ảnh chi tiết, thông số kỹ thuật, giá khởi điểm và bước giá ngay trong phòng.</p>
+          </li>
+          <li class="home-protocol-step">
+            <span class="home-protocol-step__num font-mono">02</span>
+            <h3 class="home-protocol-step__title">Ký quỹ Escrow 15%</h3>
+            <p class="home-protocol-step__text">Tạm khóa 15% giá khởi điểm để xác thực năng lực thanh toán; hoàn 100% nếu không trúng.</p>
+          </li>
+          <li class="home-protocol-step">
+            <span class="home-protocol-step__num font-mono">03</span>
+            <h3 class="home-protocol-step__title">Trả giá thời gian thực</h3>
+            <p class="home-protocol-step__text">Đặt giá trực tiếp theo bước giá; tự động gia hạn +30s Anti-Sniping khi có lượt giá phút chót.</p>
+          </li>
+          <li class="home-protocol-step">
+            <span class="home-protocol-step__num font-mono">04</span>
+            <h3 class="home-protocol-step__title">Tất toán &amp; lưu kho</h3>
+            <p class="home-protocol-step__text">Tự động khấu trừ tiền cọc vào giá chốt và cấp chứng thư sở hữu trong Kho Đồ Cá Nhân.</p>
+          </li>
+        </ol>
+
+        <div class="home-consign-strip">
+          <div class="home-consign-strip__copy">
+            <h3 class="home-consign-strip__title">Bạn sở hữu tài sản giá trị muốn đưa lên sàn?</h3>
+            <p class="home-consign-strip__desc">Gửi hồ sơ hiện vật để thẩm định và mở phiên đấu giá trực tiếp đến cộng đồng nhà sưu tầm.</p>
+          </div>
+          <div class="home-consign-strip__actions">
+            <a href="guide-about.html#appraisal" class="home-consign-strip__secondary">Quy chuẩn thẩm định</a>
+            <a href="seller-studio.html" class="btn btn-primary home-consign-strip__cta">
+              <span>Đăng bán tài sản</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PRE-FOOTER: ĐĂNG KÝ NHẬN THÔNG BÁO SỚM -->
+    <section class="section home-prefooter-section" id="dang-ky-thong-bao" aria-labelledby="early-alert-heading">
+      <div class="container container--wide">
+        <div class="home-prefooter-card">
+          <div class="home-prefooter__copy">
+            <span class="section__eyebrow home-eyebrow">LỊCH ĐẤU GIÁ SỚM</span>
+            <h2 class="home-prefooter__title" id="early-alert-heading">Nhận thông báo sớm khi có tài sản mới lên sàn</h2>
+            <p class="home-prefooter__desc">
+              Đăng ký để nhận thông báo sớm lịch mở sàn cho các bộ sưu tập đồng hồ, siêu xe, thiết bị công nghệ, tranh nghệ thuật và cổ vật sắp niêm yết.
+            </p>
+          </div>
+
+          <div class="home-prefooter__form-area">
+            <form id="home-early-alert-form" class="home-early-form" novalidate>
+              <div class="home-early-form__row">
+                <div class="home-early-field">
+                  <label class="home-early-field__label" for="early-first-name">Tên (First Name)</label>
+                  <input
+                    type="text"
+                    id="early-first-name"
+                    name="firstName"
+                    class="home-early-field__input"
+                    placeholder="Minh Anh"
+                    autocomplete="given-name"
+                    aria-required="true"
+                    aria-describedby="error-early-first-name"
+                  />
+                  <div class="home-early-field__error" id="error-early-first-name" role="alert"></div>
+                </div>
+
+                <div class="home-early-field">
+                  <label class="home-early-field__label" for="early-last-name">Họ (Last Name)</label>
+                  <input
+                    type="text"
+                    id="early-last-name"
+                    name="lastName"
+                    class="home-early-field__input"
+                    placeholder="Nguyễn"
+                    autocomplete="family-name"
+                    aria-required="true"
+                    aria-describedby="error-early-last-name"
+                  />
+                  <div class="home-early-field__error" id="error-early-last-name" role="alert"></div>
+                </div>
+              </div>
+
+              <div class="home-early-form__submit-row">
+                <div class="home-early-field home-early-field--email">
+                  <label class="home-early-field__label" for="early-email">Email</label>
+                  <input
+                    type="email"
+                    id="early-email"
+                    name="email"
+                    class="home-early-field__input"
+                    placeholder="ten@domain.com"
+                    autocomplete="email"
+                    aria-required="true"
+                    aria-describedby="error-early-email"
+                  />
+                  <div class="home-early-field__error" id="error-early-email" role="alert"></div>
+                </div>
+
+                <button type="submit" id="btn-early-alert-submit" class="btn btn-primary home-early-form__submit">
+                  Đăng ký
+                </button>
+              </div>
+            </form>
+
+            <!-- In-place Animated Success Confirmation -->
+            <div id="home-early-alert-success" class="home-early-success" role="status" aria-live="polite" hidden>
+              <div class="early-checkmark-wrap" aria-hidden="true">
+                <svg class="early-checkmark" viewBox="0 0 52 52">
+                  <circle class="early-checkmark__circle" cx="26" cy="26" r="23" fill="none" />
+                  <path class="early-checkmark__check" fill="none" d="M15.5 26.8l6.8 6.8 14.2-14.6" />
+                </svg>
+              </div>
+              <div class="home-early-success__body">
+                <div class="home-early-success__title">Đã đăng ký nhận lịch đấu giá</div>
+                <p class="home-early-success__desc" id="early-alert-success-meta">
+                  Chúng tôi sẽ gửi thông báo sớm ngay khi có tài sản mới lên sàn.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer Root -->
+  <div id="site-footer-root"></div>
+
+  <!-- Modals Root -->
+  <div id="modals-root"></div>
+
+  <!-- Modular Page Script Entry Point -->
+  <script type="module" src="/src/js/pages/index.js"></script>
+</body>
+</html>
