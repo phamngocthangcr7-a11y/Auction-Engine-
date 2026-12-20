@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <script src="/theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Immediate Theme Initializer & Auth Guard -->
+
+  <meta name="description" content="Không Gian Cá Nhân - Trung tâm quản lý hồ sơ nhà sưu tầm, ví ký quỹ Escrow, lịch sử đặt cọc, watchlist và kho tài sản cá nhân.">
+  <title>Không Gian Cá Nhân • AUCTIONENGINE</title>
+
+  <!-- Standard Swiss Editorial Design System Stylesheets -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/components/index.css">
+  <link rel="stylesheet" href="/src/styles/pages/dashboard.css">
+</head>
+<body>
+
+  <!-- Site Header Root -->
+  <div id="site-header-root"></div>
+
+  <!-- MAIN PERSONAL HUB -->
+  <main class="dash-main">
+    <div class="container container--wide">
+
+      <!-- User Profile Header Banner -->
+      <div class="dash-profile-card">
+        <div class="dash-profile-info">
+          <img
+            id="dash-user-avatar"
+            src="/assets/images/user_thang.webp"
+            alt="Phạm Ngọc Thắng"
+            class="dash-avatar-img"
+            onerror="this.onerror=null; this.src='/assets/images/user_avatar.webp';"
+          />
+          <div>
+            <div class="dash-profile-name-row">
+              <h1 id="dash-user-name" class="dash-profile-name">
+                Phạm Ngọc Thắng
+              </h1>
+              <span id="dash-user-role-badge" class="dash-role-badge dash-role-badge--admin">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                <span>Super Admin</span>
+              </span>
+            </div>
+            <div class="dash-profile-meta">
+              <div class="dash-profile-paddle-row">
+                <span class="dash-profile-paddle-label">Mã thẻ đấu giá</span>
+                <strong class="font-mono dash-profile-paddle-code" id="dash-user-paddle">#PD-6651</strong>
+                <button
+                  type="button"
+                  id="btn-copy-dash-paddle"
+                  class="dash-paddle-copy-btn"
+                  title="Sao chép mã thẻ đấu giá"
+                  aria-label="Sao chép mã thẻ đấu giá"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                </button>
+              </div>
+              <div class="dash-profile-vip-row">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="6"></circle><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path></svg>
+                <span>VIP Quốc tế</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-profile-actions">
+          <button type="button" class="btn-switch-user-link" onclick="window.signInWithAnotherAccount()">
+            Đổi tài khoản
+          </button>
+        </div>
+      </div>
+
+      <!-- 9 TABS CONTENT LAYOUT: SIDEBAR + MAIN -->
+      <div class="dash-layout">
+
+        <!-- SIDEBAR: 9 TABS -->
+        <aside class="dash-sidebar" id="dash-sidebar-nav" aria-label="Menu chức năng cá nhân">
+          <div class="dash-sidebar-heading">
+            Hồ Sơ &amp; Tài Chính
+          </div>
+          <button type="button" class="dash-menu-item active" data-tab="tab-profile">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span>Hồ Sơ Cá Nhân</span>
+            </div>
+          </button>
+          <button type="button" class="dash-menu-item" data-tab="tab-wallet">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg>
+              <span>Quản Lý Ví Escrow</span>
+            </div>
+          </button>
+          <button type="button" class="dash-menu-item" data-tab="tab-transaction-history">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              <span>Lịch Sử Giao Dịch</span>
+            </div>
+          </button>
+
+          <div class="dash-sidebar-heading">
+            Đấu Giá &amp; Tài Sản
+          </div>
+          <button type="button" class="dash-menu-item" data-tab="tab-active-auctions">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+              <span>Phiên Đang Tham Gia</span>
+            </div>
+          </button>
+          <button type="button" class="dash-menu-item" data-tab="tab-watchlist">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              <span>Watchlist (Theo Dõi)</span>
+            </div>
+          </button>
+          <button type="button" class="dash-menu-item" data-tab="tab-won-lots">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              <span>Các Phiên Đã Thắng</span>
+            </div>
+          </button>
+          <button type="button" class="dash-menu-item" data-tab="tab-vault">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+              <span>Kho Đồ Cá Nhân (Vault)</span>
+            </div>
+          </button>
+          <button type="button" class="dash-menu-item" data-tab="tab-buy-sell-history">
+            <div class="dash-menu-item__inner">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span>Phiên Đăng Bán</span>
+            </div>
+          </button>
+        </aside>
+
+        <!-- MAIN CONTENT: 9 PANELS -->
+        <div class="dash-content-area">
+
+          <!-- PANEL 1: HỒ SƠ CÁ NHÂN -->
+          <div class="dash-panel active" id="tab-profile">
+            <div class="dash-panel-card">
+              <div class="dash-panel-head">
+                <div class="dash-eyebrow">THÔNG TIN CÁ NHÂN &amp; TÀI KHOẢN</div>
+                <h3 class="dash-panel-title">Hồ Sơ Thành Viên &amp; Xác Thực Tài Khoản</h3>
+                <p class="dash-panel-desc">Thông tin cá nhân được bảo mật an toàn theo tiêu chuẩn AUCTIONENGINE.</p>
+              </div>
+              <!-- Avatar Change Section -->
+              <div class="dash-avatar-card">
+                <div class="dash-avatar-card__title">
+                  Ảnh Đại Diện Thành Viên (Avatar)
+                </div>
+                <div class="dash-avatar-card__row">
+                  <button type="button" hidden id="recover-local-profile" class="btn btn-outline">Khôi phục hồ sơ cũ</button>
+                  <img id="prof-current-avatar-preview" src="/assets/images/user_thang.webp" class="dash-avatar-preview" alt="Avatar" />
+                  <div class="dash-avatar-controls">
+                    <div class="dash-avatar-hint">Chọn một ảnh có sẵn hoặc tải ảnh JPG, PNG, WebP tối đa 10 MB.</div>
+                    <div class="dash-preset-avatars" id="preset-avatars-list">
+                      <button type="button" class="profile-avatar-option" onclick="window.selectPresetAvatar('assets/images/user_thang.webp')" aria-label="Chọn ảnh mẫu chân dung"><img src="/assets/images/user_thang.webp" alt="" /></button>
+                      <button type="button" class="profile-avatar-option" onclick="window.selectPresetAvatar('assets/avatars/avatar-champagne.svg')" aria-label="Chọn ảnh mẫu Vàng Champagne"><img src="/assets/avatars/avatar-champagne.svg" alt="" /></button>
+                      <button type="button" class="profile-avatar-option" onclick="window.selectPresetAvatar('assets/avatars/avatar-emerald.svg')" aria-label="Chọn ảnh mẫu Ngọc Lục Bảo"><img src="/assets/avatars/avatar-emerald.svg" alt="" /></button>
+                      <button type="button" class="profile-avatar-option" onclick="window.selectPresetAvatar('assets/avatars/avatar-sapphire.svg')" aria-label="Chọn ảnh mẫu Xanh Sapphire"><img src="/assets/avatars/avatar-sapphire.svg" alt="" /></button>
+                      <button type="button" class="profile-avatar-option" onclick="window.selectPresetAvatar('assets/avatars/avatar-burgundy.svg')" aria-label="Chọn ảnh mẫu Đỏ Burgundy"><img src="/assets/avatars/avatar-burgundy.svg" alt="" /></button>
+                      <button type="button" class="profile-avatar-option" onclick="window.selectPresetAvatar('assets/avatars/avatar-bronze.svg')" aria-label="Chọn ảnh mẫu Đồng Cổ Điển"><img src="/assets/avatars/avatar-bronze.svg" alt="" /></button>
+                    </div>
+                  </div>
+                </div>
+                <input type="file" id="prof-avatar-file-input" accept="image/jpeg,image/png,image/webp" hidden onchange="window.handleAvatarUpload(event)" />
+                <button type="button" class="btn btn-outline dash-avatar-upload-btn" onclick="document.getElementById('prof-avatar-file-input').click()">
+                  <svg viewBox="0 0 24 24" class="dash-btn-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                  <span>Tải ảnh mới lên</span>
+                </button>
+              </div>
+
+              <form id="form-user-profile" onsubmit="window.saveUserProfile(event)">
+                <div class="dash-profile-form-grid">
+                  <div class="form-group">
+                    <label class="dash-field-label" for="prof-input-name">Họ và Tên</label>
+                    <input type="text" id="prof-input-name" class="form-control dash-field-input" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="dash-field-label" for="prof-input-email">Email Liên Hệ</label>
+                    <input type="email" id="prof-input-email" class="form-control dash-field-input" required />
+                  </div>
+                </div>
+
+                <div class="form-group dash-form-group--spaced">
+                  <label class="dash-field-label" for="prof-input-address">Địa Chỉ Bàn Giao Tài Sản &amp; Ký Hợp Đồng</label>
+                  <input type="text" id="prof-input-address" class="form-control dash-field-input" />
+                </div>
+
+                <div class="dash-profile-footer">
+                  <button type="submit" class="btn btn-primary dash-profile-save-btn">
+                    Lưu Thay Đổi Hồ Sơ
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- PANEL 2: QUẢN LÝ VÍ ESCROW -->
+          <div class="dash-panel" id="tab-wallet">
+            <div class="dash-panel-card dash-panel-card--spaced">
+              <div class="dash-wallet-header">
+                <div class="dash-wallet-header__copy">
+                  <div class="dash-eyebrow dash-eyebrow--muted">
+                    TÀI KHOẢN VÍ KÝ QUỸ LƯU KÝ (ESCROW CUSTODY ACCOUNT)
+                  </div>
+                  <h3 class="dash-panel-title dash-wallet-header__title">Tổng Quan Tài Sản &amp; Hạn Mức Tín Nhiệm</h3>
+                </div>
+                <button type="button" class="btn btn-primary dash-add-btn dash-wallet-topup-btn" onclick="window.openWalletModal()">
+                  <svg viewBox="0 0 24 24" class="dash-btn-icon--wallet" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  <span>Nạp Thêm Hạn Mức Vào Ví</span>
+                </button>
+              </div>
+
+              <div class="dash-wallet-stats-grid">
+                <div class="dash-wallet-stat-card">
+                  <div class="dash-wallet-stat-label">Tổng Tài Sản Ví</div>
+                  <div class="font-mono price-val dash-wallet-stat-val dash-wallet-stat-val--default" id="wallet-val-total">25.360.000.000 ₫</div>
+                  <div class="dash-wallet-stat-note dash-wallet-stat-note--amber">Bảo chứng bởi Quỹ Ký Quỹ Độc Lập Escrow</div>
+                </div>
+                <div class="dash-wallet-stat-card dash-wallet-stat-card--emerald">
+                  <div class="dash-wallet-stat-label">Số Dư Khả Dụng (Đặt Giá)</div>
+                  <div class="font-mono text-emerald price-val dash-wallet-stat-val" id="wallet-val-available">25.000.000.000 ₫</div>
+                  <div class="dash-wallet-stat-note">Sẵn sàng ký quỹ bất kỳ phiên nào</div>
+                </div>
+                <div class="dash-wallet-stat-card dash-wallet-stat-card--amber">
+                  <div class="dash-wallet-stat-label">Đang Tạm Khóa Ký Quỹ</div>
+                  <div class="font-mono text-amber price-val dash-wallet-stat-val" id="wallet-val-locked">360.000.000 ₫</div>
+                  <div class="dash-wallet-stat-note">Tự động hoàn trả khi kết thúc</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 3: LỊCH SỬ GIAO DỊCH (UNIFIED LEDGER) -->
+          <div class="dash-panel" id="tab-transaction-history">
+            <div class="dash-table-card dash-tx-card">
+              <div class="dash-table-header dash-tx-header">
+                <div class="dash-tx-header__top">
+                  <div>
+                    <div class="dash-eyebrow dash-eyebrow--tight">Sổ Cái Ví &amp; Escrow</div>
+                    <h3 class="dash-panel-title dash-panel-title--sm">Lịch Sử Giao Dịch</h3>
+                  </div>
+                  <button type="button" id="dash-tx-export-csv" class="dash-tx-csv-btn">
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                      <polyline points="7 10 12 15 17 10"></polyline>
+                      <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Tải sao kê (.csv)</span>
+                  </button>
+                </div>
+                <div class="dash-tx-header__controls">
+                  <div class="dash-tx-filter-tabs" id="dash-tx-filter-tabs" role="tablist" aria-label="Bộ lọc loại giao dịch">
+                    <button type="button" class="dash-tx-tab active" data-tx-filter="ALL" role="tab" aria-selected="true">Tất cả</button>
+                    <button type="button" class="dash-tx-tab" data-tx-filter="TOPUP" role="tab" aria-selected="false">Nạp / Rút</button>
+                    <button type="button" class="dash-tx-tab" data-tx-filter="ESCROW" role="tab" aria-selected="false">Ký quỹ &amp; Hoàn cọc</button>
+                    <button type="button" class="dash-tx-tab" data-tx-filter="SETTLEMENT" role="tab" aria-selected="false">Tất toán phiên</button>
+                    <button type="button" class="dash-tx-tab" data-tx-filter="PAYOUT" role="tab" aria-selected="false">Nhận tiền bán</button>
+                  </div>
+                  <span class="dash-tx-count" id="dash-tx-total-count">0 giao dịch</span>
+                </div>
+              </div>
+              <div class="table-scroll-wrap">
+                <table class="dash-data-table dash-tx-table">
+                  <thead>
+                    <tr>
+                      <th class="dash-tx-col-time">Thời gian &amp; Mã GD</th>
+                      <th class="dash-tx-col-action">Nghiệp vụ &amp; Phiên</th>
+                      <th class="dash-tx-col-accounting">Chi tiết hạch toán</th>
+                      <th class="dash-tx-col-delta dash-col-right">Biến động ví</th>
+                      <th class="dash-tx-col-status dash-col-center">Trạng thái</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-tx-tbody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 5: CÁC PHIÊN ĐANG THAM GIA -->
+          <div class="dash-panel" id="tab-active-auctions">
+            <div class="dash-section-header">
+              <div>
+                <div class="dash-eyebrow dash-eyebrow--tight">Đấu Giá Trực Tiếp</div>
+                <h3 class="dash-panel-title dash-panel-title--tight">Các Phiên Bạn Đang Tham Gia Trả Giá</h3>
+                <p class="dash-panel-desc dash-panel-desc--sm">Theo dõi trạng thái dẫn đầu hoặc bị vượt giá thời gian thực.</p>
+              </div>
+            </div>
+            <div id="dash-active-grid" class="dash-cards-grid">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- PANEL 6: DANH SÁCH THEO DÕI (WATCHLIST) -->
+          <div class="dash-panel" id="tab-watchlist">
+            <div class="dash-section-header">
+              <div>
+                <div class="dash-eyebrow dash-eyebrow--tight">Danh Mục Ưa Thích</div>
+                <h3 class="dash-panel-title dash-panel-title--tight">Danh Sách Theo Dõi (Watchlist Cá Nhân)</h3>
+                <p class="dash-panel-desc dash-panel-desc--sm">Các phiên đấu giá bạn đã bấm biểu tượng trái tim để nhận thông báo biến động giá.</p>
+              </div>
+            </div>
+
+            <div id="dash-watchlist-grid" class="dash-cards-grid">
+              <!-- Populated via JS -->
+            </div>
+
+            <div id="dash-watchlist-empty" class="dash-listed-empty dash-watchlist-empty">
+              <div class="dash-listed-empty__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+              </div>
+              <div class="dash-listed-empty__title">Watchlist của bạn đang trống</div>
+              <p class="dash-listed-empty__desc">Hãy nhấn biểu tượng trái tim trên các phiên đấu giá ở Trang Chủ hoặc trang Khám Phá để lưu lại theo dõi.</p>
+              <a href="auctions.html" class="btn btn-primary dash-listed-empty__cta">Khám Phá Các Phiên Đang Mở</a>
+            </div>
+          </div>
+
+          <!-- PANEL 7: CÁC PHIÊN ĐÃ THẮNG -->
+          <div class="dash-panel" id="tab-won-lots">
+            <div class="dash-panel-head dash-panel-head--compact">
+              <div class="dash-eyebrow dash-eyebrow--tight">Chứng Thực Quyền Sở Hữu</div>
+              <h3 class="dash-panel-title dash-panel-title--tight">Các Phiên Đấu Giá Bạn Đã Thắng Thầu</h3>
+              <p class="dash-panel-desc dash-panel-desc--sm">Hoàn tất thanh toán số tiền còn lại và in Chứng Thư Bán Hàng &amp; Chuyển Nhượng Sở Hữu chính thức.</p>
+            </div>
+            <div id="dash-won-grid" class="dash-stack-lg">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- PANEL 8: KHO ĐỒ CÁ NHÂN (VAULT / INVENTORY) -->
+          <div class="dash-panel" id="tab-vault">
+            <div class="dash-section-header">
+              <div>
+                <div class="dash-eyebrow dash-eyebrow--tight">Lưu Ký Tài Sản Quý Giá</div>
+                <h3 class="dash-panel-title dash-panel-title--tight">Kho Đồ Cá Nhân &amp; Bộ Sưu Tập (Personal Vault)</h3>
+                <p class="dash-panel-desc dash-panel-desc--sm">Các kiệt tác bạn sở hữu hợp pháp. Bấm 1-click để đưa lên sàn bán lại (Resell) bất kỳ lúc nào.</p>
+              </div>
+            </div>
+            <div id="dash-vault-grid" class="dash-cards-grid">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- PANEL 9: PHIÊN ĐĂNG BÁN -->
+          <div class="dash-panel" id="tab-buy-sell-history">
+            <div class="dash-table-card dash-listed-card">
+              <div class="dash-listed-header">
+                <div class="dash-listed-head-row1">
+                  <h3 class="dash-panel-title dash-panel-title--sm">Các Phiên Đã Đăng Bán</h3>
+                  <a href="seller-studio.html" class="btn btn-primary dash-add-btn dash-action-btn-sm">
+                    <svg viewBox="0 0 24 24" class="dash-btn-icon"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>Đăng bán tài sản</span>
+                  </a>
+                </div>
+
+                <div class="dash-tx-filter-tabs" id="dash-listed-filter-tabs" role="tablist" aria-label="Bộ lọc trạng thái phiên đăng bán">
+                  <button type="button" class="dash-tx-tab active" data-listed-filter="ALL" role="tab" aria-selected="true">Tất cả (<span id="dash-listed-tab-all-count">0</span>)</button>
+                  <button type="button" class="dash-tx-tab" data-listed-filter="LIVE" role="tab" aria-selected="false">Đang LIVE</button>
+                  <button type="button" class="dash-tx-tab" data-listed-filter="PENDING" role="tab" aria-selected="false">Chờ duyệt</button>
+                  <button type="button" class="dash-tx-tab" data-listed-filter="SOLD" role="tab" aria-selected="false">Đã bán</button>
+                  <button type="button" class="dash-tx-tab" data-listed-filter="UNSOLD" role="tab" aria-selected="false">Không có người mua</button>
+                </div>
+
+                <div class="dash-listed-summary">
+                  <div class="dash-listed-summary__metrics">
+                    <div class="dash-listed-summary__item">
+                      <span class="dash-listed-summary__label">Tổng doanh thu đã bán</span>
+                      <strong class="dash-listed-summary__val font-mono" id="dash-listed-revenue">0 ₫</strong>
+                    </div>
+                    <span class="dash-listed-summary__divider" aria-hidden="true"></span>
+                    <div class="dash-listed-summary__item">
+                      <span class="dash-listed-summary__label">Đang chờ tất toán</span>
+                      <strong class="dash-listed-summary__val dash-listed-summary__val--muted font-mono" id="dash-listed-pending-settle">0 ₫</strong>
+                    </div>
+                  </div>
+                  <span class="dash-listed-summary__count" id="dash-listed-total-count">0 phiên đăng bán</span>
+                </div>
+              </div>
+
+              <div class="table-scroll-wrap">
+                <table class="dash-data-table dash-listed-table">
+                  <thead>
+                    <tr>
+                      <th class="dash-listed-col-asset">Tài sản</th>
+                      <th class="dash-listed-col-start dash-col-right">Giá khởi điểm</th>
+                      <th class="dash-listed-col-current dash-col-right">Giá hiện tại / Chốt</th>
+                      <th class="dash-listed-col-status">Trạng thái</th>
+                      <th class="dash-listed-col-action dash-col-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dash-listed-tbody">
+                    <!-- Populated via JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Won Lot 3-Zone Transaction Detail Modal -->
+  <div class="modal-backdrop dash-won-modal-backdrop" id="modal-won-tx-detail" aria-hidden="true">
+    <div class="modal-dialog dash-won-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="won-detail-title">
+      <button type="button" class="dash-won-modal-close" id="btn-close-won-detail" aria-label="Đóng chi tiết giao dịch">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+      <div id="won-detail-body">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer Root -->
+  <div id="site-footer-root"></div>
+
+  <!-- Modals Root -->
+  <div id="modals-root"></div>
+
+  <!-- Modular Page Script Entry Point -->
+  <script type="module" src="/src/js/pages/dashboard.js"></script>
+</body>
+</html>
