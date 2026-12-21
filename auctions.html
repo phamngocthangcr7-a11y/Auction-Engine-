@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <script src="/theme.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Immediate Theme Initializer (Prevents Theme Flash & Enforces Persistence) -->
+
+  <meta name="description" content="Khám phá và tra cứu bộ sưu tập đấu giá độc quyền với bộ lọc đa tầng thông minh, sắp xếp linh hoạt và tính năng so sánh đa vật phẩm.">
+  <title>Khám Phá Phiên Đấu Giá • AUCTIONENGINE</title>
+
+  <!-- Standard Swiss Editorial Design System Stylesheets -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/styles/tokens.css">
+  <link rel="stylesheet" href="/src/styles/base.css">
+  <link rel="stylesheet" href="/src/styles/layout.css">
+  <link rel="stylesheet" href="/src/styles/components/index.css">
+  <link rel="stylesheet" href="/src/styles/pages/auctions.css">
+</head>
+<body>
+  <!-- Header Root -->
+  <div id="site-header-root"></div>
+
+  <!-- MAIN CATALOG CONTENT -->
+  <main class="page-body catalog-main">
+    <div class="container container--wide">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="catalog-breadcrumb">
+        <a href="index.html" class="catalog-breadcrumb__link">AUCTIONENGINE</a>
+        <span class="catalog-breadcrumb__sep">/</span>
+        <span class="catalog-breadcrumb__current">Danh Mục Đấu Giá</span>
+      </nav>
+
+      <!-- Semantic Page Heading -->
+      <header class="catalog-page-header">
+        <h1 class="catalog-page-title">Khám phá &amp; lọc phiên đấu giá</h1>
+        <p class="catalog-page-subtitle">Tra cứu toàn bộ hiện vật đang diễn ra, sắp khai mạc và đã chốt giá trên sàn AUCTIONENGINE.</p>
+      </header>
+
+      <!-- Mobile Filter Toggle Button -->
+      <div class="filter-mobile-toggle-bar" id="btn-toggle-mobile-filter" onclick="window.toggleMobileFilters()">
+        <span>
+          <svg viewBox="0 0 24 24" class="filter-icon-sm filter-icon-sm--emerald"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          Bộ Lọc &amp; Tìm Kiếm Đa Tầng (Chạm để mở/đóng)
+        </span>
+        <svg viewBox="0 0 24 24" class="filter-icon-sm filter-icon-sm--muted"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      </div>
+
+      <div class="catalog-layout">
+
+        <!-- 1. ASIDE: FILTER SIDEBAR -->
+        <aside class="filter-sidebar" aria-label="Bộ lọc đa tầng">
+          <div class="flex items-center justify-between filter-sidebar__header">
+            <h3 class="filter-sidebar__title">Bộ Lọc</h3>
+            <button type="button" id="btn-reset-filters" class="btn btn--outline btn--sm filter-reset-btn">
+              Đặt lại
+            </button>
+          </div>
+
+          <!-- Keyword Search -->
+          <div class="filter-group filter-group--spaced">
+            <h4 class="filter-group__title">
+              Tìm kiếm từ khóa
+            </h4>
+            <div class="filter-search-box">
+              <input
+                type="search"
+                id="catalog-search-input"
+                class="form-control filter-search-box__input"
+                placeholder="Tên phiên, hãng, mã PIN..."
+              />
+              <svg viewBox="0 0 24 24" class="filter-search-box__icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+          </div>
+
+          <!-- Category Checkboxes -->
+          <div class="filter-group filter-group--spaced">
+            <h4 class="filter-group__title">
+              Danh mục tài sản
+            </h4>
+            <div class="filter-checkbox-list">
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="cat" value="watches" checked class="filter-checkbox-input">
+                <span>Đồng hồ cao cấp &amp; cổ điển</span>
+              </label>
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="cat" value="hypercars" checked class="filter-checkbox-input">
+                <span>Siêu xe &amp; xe cổ điển</span>
+              </label>
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="cat" value="tech" checked class="filter-checkbox-input">
+                <span>Thiết bị công nghệ</span>
+              </label>
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="cat" value="art" checked class="filter-checkbox-input">
+                <span>Tranh nghệ thuật</span>
+              </label>
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="cat" value="antiques" checked class="filter-checkbox-input">
+                <span>Đồ cổ &amp; cổ vật</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Status Checkboxes -->
+          <div class="filter-group filter-group--spaced">
+            <h4 class="filter-group__title">
+              Trạng thái phiên
+            </h4>
+            <div class="filter-checkbox-list">
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="status" value="LIVE" checked class="filter-checkbox-input">
+                <span>Đang diễn ra</span>
+              </label>
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="status" value="WAITING" checked class="filter-checkbox-input">
+                <span>Chờ khai mạc</span>
+              </label>
+              <label class="flex items-center gap-2 filter-checkbox-label">
+                <input type="checkbox" name="status" value="ENDED" checked class="filter-checkbox-input">
+                <span>Đã kết thúc</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Price Range Filter -->
+          <div class="filter-group">
+            <h4 class="filter-group__title">
+              Khoảng giá (VNĐ)
+            </h4>
+            <div class="filter-price-row">
+              <input type="text" inputmode="numeric" autocomplete="off" id="filter-price-min" class="form-control filter-price-input" placeholder="Tối thiểu" value="0">
+              <span class="filter-price-sep">-</span>
+              <input type="text" inputmode="numeric" autocomplete="off" id="filter-price-max" class="form-control filter-price-input" placeholder="Tối đa" value="">
+            </div>
+          </div>
+        </aside>
+
+        <!-- 2. MAIN RESULTS AREA -->
+        <section aria-label="Danh sách kết quả đấu giá">
+          <!-- Toolbar -->
+          <div class="catalog-toolbar flex items-center justify-between">
+            <div>
+              <span class="catalog-count-label">
+                Hiển thị <strong id="catalog-count-display" class="font-mono text-primary">0</strong> phiên đấu giá
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <!-- Sort Select -->
+              <div class="flex items-center gap-2">
+                <label for="catalog-sort-select" class="catalog-sort-label">Sắp xếp:</label>
+                <select id="catalog-sort-select" class="form-control catalog-sort-select">
+                  <option value="default" selected>Mặc định</option>
+                  <option value="endingSoonest">Sắp kết thúc sớm nhất</option>
+                  <option value="priceDesc">Giá cao nhất</option>
+                  <option value="priceAsc">Giá thấp nhất</option>
+                </select>
+              </div>
+
+              <!-- View Mode Toggle with Clean SVGs -->
+              <div class="flex gap-1" role="group" aria-label="Chế độ xem">
+                <button type="button" id="btn-view-grid" class="btn btn--outline btn--sm catalog-view-btn" title="Xem dạng lưới">
+                  <svg viewBox="0 0 24 24" class="filter-icon-sm"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                </button>
+                <button type="button" id="btn-view-list" class="btn btn--outline btn--sm catalog-view-btn" title="Xem dạng danh sách">
+                  <svg viewBox="0 0 24 24" class="filter-icon-sm"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Category Pills -->
+          <div class="category-pills-bar">
+            <button type="button" class="btn-cat-pill active" data-cat="all" data-label="Tất cả">
+              Tất cả
+            </button>
+            <button type="button" class="btn-cat-pill" data-cat="watches" data-label="Đồng hồ cao cấp & cổ điển">
+              Đồng hồ cao cấp &amp; cổ điển
+            </button>
+            <button type="button" class="btn-cat-pill" data-cat="hypercars" data-label="Siêu xe & xe cổ điển">
+              Siêu xe &amp; xe cổ điển
+            </button>
+            <button type="button" class="btn-cat-pill" data-cat="tech" data-label="Thiết bị công nghệ">
+              Thiết bị công nghệ
+            </button>
+            <button type="button" class="btn-cat-pill" data-cat="art" data-label="Tranh nghệ thuật">
+              Tranh nghệ thuật
+            </button>
+            <button type="button" class="btn-cat-pill" data-cat="antiques" data-label="Đồ cổ & cổ vật">
+              Đồ cổ &amp; cổ vật
+            </button>
+          </div>
+
+          <!-- Items Container -->
+          <div id="catalog-items-container" class="grid grid--cards"></div>
+
+          <!-- Empty State -->
+          <div id="catalog-empty-state" class="catalog-empty-state">
+            <h3 class="catalog-empty-state__title">Không tìm thấy phiên phù hợp</h3>
+            <p class="catalog-empty-state__desc">
+              Hãy thử điều chỉnh lại bộ lọc từ khóa, khoảng giá hoặc trạng thái phiên.
+            </p>
+            <button type="button" id="btn-clear-empty-filter" class="btn btn--primary btn--sm">Đặt Lại Bộ Lọc</button>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Root -->
+  <div id="site-footer-root"></div>
+
+  <!-- Modals Root -->
+  <div id="modals-root"></div>
+
+  <!-- Modular Page Script Entry Point -->
+  <script type="module" src="/src/js/pages/auctions.js"></script>
+</body>
+</html>
